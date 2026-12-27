@@ -3,6 +3,9 @@
 
 ## [Unreleased]
 
+- Fixed optional candidates not filtered out after reboot / force quit
+  (unless Main Activity is loaded)
+
 
 ## [v1.8.0] (76) Qwerty symbols for romanisation (2026-11-19)
 

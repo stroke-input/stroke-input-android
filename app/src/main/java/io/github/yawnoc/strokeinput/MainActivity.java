@@ -25,13 +25,13 @@ import android.widget.TextView;
 
 import java.text.NumberFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
 import io.github.yawnoc.utilities.Contexty;
+import io.github.yawnoc.utilities.Stringy;
 
 /*
   The main activity of the application.
@@ -53,18 +53,49 @@ public class MainActivity
           KEYBOARD_HEIGHT_ADJUSTMENT_FACTOR_MAX - KEYBOARD_HEIGHT_ADJUSTMENT_FACTOR_MIN;
 
   public static final String OPTIONAL_CANDIDATES_PREFERENCE_KEY_PREFIX = "optionalCandidatesPreference_";
-  private static final List<Integer> OPTIONAL_CANDIDATES_SWITCH_IDS =
-          Arrays.asList(
-            R.id.optional_main_tail_1_switch,
-            R.id.optional_main_tail_2_switch,
-            R.id.optional_main_tail_3_switch,
-            R.id.optional_main_tail_4_switch,
-            R.id.optional_extension_a_tail_switch,
-            R.id.optional_kangxi_bengx_switch,
-            R.id.optional_simplified_livermorium_switch,
-            R.id.optional_biangbiang_switch
-          );
-  private static final List<String> optionalCharactersList = new ArrayList<>();
+  public enum OptionalCandidateRange
+  {
+    // Tail end of CJK Unified Ideographs
+    MAIN_TAIL_1_RANGE(R.id.optional_main_tail_1_switch, "鿑", "鿕"), // U+9FD1 to U+9FD5
+    MAIN_TAIL_2_RANGE(R.id.optional_main_tail_2_switch, "鿖", "鿩"), // U+9FD6 to U+9FE9
+    MAIN_TAIL_3_RANGE(R.id.optional_main_tail_3_switch, "鿪", "鿯"), // U+9FEA to U+9FEF
+    MAIN_TAIL_4_RANGE(R.id.optional_main_tail_4_switch, "鿰", "鿿"), // U+9FF0 to U+9FFF
+
+    // Tail end of CJK Unified Ideographs Extension A
+    EXTENSION_A_TAIL_RANGE(R.id.optional_extension_a_tail_switch, "䶶", "䶿"), // U+4DB6 to U+4DBF
+
+    // Selected characters from CJK Unified Ideographs Extension B (Kangxi explanatory 並)
+    KANGXI_BENGX_RANGE(R.id.optional_kangxi_bengx_switch, "𠀤", "𠀤"), // U+20024
+
+    // Selected characters from CJK Unified Ideographs Extension B (simplified 鉝 "livermorium")
+    SIMPLIFIED_LIVERMORIUM_RANGE(R.id.optional_simplified_livermorium_switch, "𫟷", "𫟷"), // U+2B7F7
+
+    // Selected characters from CJK Unified Ideographs Extension G (for biangbiang noodles)
+    BIANGBIANG_RANGE(R.id.optional_biangbiang_switch, "𰻝", "𰻞"); // U+30EDD to U+30EDE
+
+    private final int switchId;
+    public final String minimumCandidate;
+    public final String maximumCandidate;
+    public final String characters;
+
+    OptionalCandidateRange(final int switchId, final String minimumCandidate, final String maximumCandidate)
+    {
+      this.switchId = switchId;
+      this.minimumCandidate = minimumCandidate;
+      this.maximumCandidate = maximumCandidate;
+
+      final int minimumCodePoint = Stringy.getFirstCodePoint(minimumCandidate);
+      final int maximumCodePoint = Stringy.getFirstCodePoint(maximumCandidate);
+
+      final List<String> charactersList = new ArrayList<>();
+      for (int codePoint = minimumCodePoint; codePoint <= maximumCodePoint; codePoint++)
+      {
+        charactersList.add(Stringy.toString(codePoint));
+      }
+
+      characters = String.join("", charactersList);
+    }
+  }
 
   private static final String ASSETS_DIRECTORY = "file:///android_asset/";
   private static final String SOURCE_CODE_URI = "https://github.com/stroke-input/stroke-input-android";
@@ -124,18 +155,18 @@ public class MainActivity
       }
     );
 
-    for (final int optionalCandidateSwitchId : OPTIONAL_CANDIDATES_SWITCH_IDS)
+    for (final OptionalCandidateRange optionalCandidateRange : OptionalCandidateRange.values())
     {
-      final OptionalCandidatesSwitch optionalCandidatesSwitch = findViewById(optionalCandidateSwitchId);
-      final String characters = optionalCandidatesSwitch.characters;
+      final OptionalCandidatesSwitch optionalCandidatesSwitch = findViewById(optionalCandidateRange.switchId);
+      final String characters = optionalCandidateRange.characters;
       final boolean isAllowed = loadSavedOptionalCandidatesPreference(this, characters);
 
       optionalCandidatesSwitch.setOnCheckedChangeListener(
         (buttonView, isChecked) -> saveOptionalCandidatesPreference(characters, isChecked)
       );
 
+      optionalCandidatesSwitch.setRangeText(optionalCandidateRange);
       optionalCandidatesSwitch.setChecked(isAllowed);
-      optionalCharactersList.add(characters);
     }
 
     setCandidateOrderButtonText(loadSavedCandidateOrderPreference());
@@ -249,8 +280,9 @@ public class MainActivity
   {
     final Map<String, Boolean> isAllowedFromCharacters = new HashMap<>();
 
-    for (final String characters : optionalCharactersList)
+    for (final OptionalCandidateRange optionalCandidateRange : OptionalCandidateRange.values())
     {
+      final String characters = optionalCandidateRange.characters;
       isAllowedFromCharacters.put(characters, loadSavedOptionalCandidatesPreference(context, characters));
     }
 

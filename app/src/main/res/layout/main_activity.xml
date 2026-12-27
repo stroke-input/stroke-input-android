@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Copyright 2021–2023, 2025 Conway
+  Copyright 2021–2023, 2025–2026 Conway
   Licensed under the GNU General Public License v3.0 (GPL-3.0-only).
   This is free software with NO WARRANTY etc. etc.,
   see LICENSE or <https://www.gnu.org/licenses/>.
 -->
 <ScrollView
   xmlns:android="http://schemas.android.com/apk/res/android"
-  xmlns:app="http://schemas.android.com/apk/res-auto"
   android:layout_width="fill_parent"
   android:layout_height="fill_parent"
   android:fitsSystemWindows="true"
@@ -84,79 +83,55 @@
       style="@style/MainActivityText"
       android:text="@string/text__main_activity__optional_candidates"
     />
-    <!-- Tail end of CJK Unified Ideographs (1/4): U+9FD1 to U+9FD5 -->
     <io.github.yawnoc.strokeinput.OptionalCandidatesSwitch
       style="@style/MainActivitySwitch"
       android:id="@+id/optional_main_tail_1_switch"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:layout_marginTop="@dimen/margin_top__main_activity__switch_first"
-      app:minimumCandidate="鿑"
-      app:maximumCandidate="鿕"
     />
-    <!-- Tail end of CJK Unified Ideographs (2/4): U+9FD6 to U+9FE9 -->
     <io.github.yawnoc.strokeinput.OptionalCandidatesSwitch
       style="@style/MainActivitySwitch"
       android:id="@+id/optional_main_tail_2_switch"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      app:minimumCandidate="鿖"
-      app:maximumCandidate="鿩"
     />
-    <!-- Tail end of CJK Unified Ideographs (3/4): U+9FEA to U+9FEF -->
     <io.github.yawnoc.strokeinput.OptionalCandidatesSwitch
       style="@style/MainActivitySwitch"
       android:id="@+id/optional_main_tail_3_switch"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      app:minimumCandidate="鿪"
-      app:maximumCandidate="鿯"
     />
-    <!-- Tail end of CJK Unified Ideographs (4/4): U+9FF0 to U+9FFF -->
     <io.github.yawnoc.strokeinput.OptionalCandidatesSwitch
       style="@style/MainActivitySwitch"
       android:id="@+id/optional_main_tail_4_switch"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      app:minimumCandidate="鿰"
-      app:maximumCandidate="鿿"
     />
-    <!-- Tail end of CJK Unified Ideographs Extension A: U+4DB6 to U+4DBF -->
     <io.github.yawnoc.strokeinput.OptionalCandidatesSwitch
       style="@style/MainActivitySwitch"
       android:id="@+id/optional_extension_a_tail_switch"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      app:minimumCandidate="䶶"
-      app:maximumCandidate="䶿"
     />
-    <!-- Selected characters from CJK Unified Ideographs Extension B (Kangxi explanatory 並): U+20024 -->
     <io.github.yawnoc.strokeinput.OptionalCandidatesSwitch
       style="@style/MainActivitySwitch"
       android:id="@+id/optional_kangxi_bengx_switch"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      app:minimumCandidate="𠀤"
-      app:maximumCandidate="𠀤"
     />
-    <!-- Selected characters from CJK Unified Ideographs Extension B (simplified 鉝 "livermorium"): U+2B7F7 -->
     <io.github.yawnoc.strokeinput.OptionalCandidatesSwitch
       style="@style/MainActivitySwitch"
       android:id="@+id/optional_simplified_livermorium_switch"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      app:minimumCandidate="𫟷"
-      app:maximumCandidate="𫟷"
     />
-    <!-- Selected characters from CJK Unified Ideographs Extension G (for biangbiang noodles): U+30EDD to U+30EDE -->
     <io.github.yawnoc.strokeinput.OptionalCandidatesSwitch
       style="@style/MainActivitySwitch"
       android:id="@+id/optional_biangbiang_switch"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:layout_marginBottom="@dimen/margin_bottom__main_activity__switch_last"
-      app:minimumCandidate="𰻝"
-      app:maximumCandidate="𰻞"
     />
     <Button
       style="@style/MainActivityButton"
