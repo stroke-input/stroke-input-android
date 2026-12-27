@@ -824,7 +824,7 @@ public class StrokeInputService
 
     final boolean phraseCompletionsIsEmpty = phraseCompletionFirstCodePoints.isEmpty();
     final int phraseCompletionIndex = phraseCompletionFirstCodePoints.indexOf(firstCodePoint);
-    final boolean firstCodePointMatchesPhraseCompletionCandidate = phraseCompletionIndex > 0;
+    final boolean firstCodePointMatchesPhraseCompletionCandidate = phraseCompletionIndex > -1;
 
     final Integer sortingRank = sortingRankFromCodePoint.get(firstCodePoint);
     final int cjkBlockPenalty =

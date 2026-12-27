@@ -3,6 +3,7 @@
 
 ## [Unreleased]
 
+- Fixed first phrase completion candidate not boosted on partial stroke match
 - Fixed optional candidates not filtered out after reboot / force quit
   (unless Main Activity is loaded)
 
