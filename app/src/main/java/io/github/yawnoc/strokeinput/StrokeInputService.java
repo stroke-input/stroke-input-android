@@ -1001,9 +1001,7 @@ public class StrokeInputService
       return ""; // don't read passwords
     }
 
-    final String textBeforeCursor = (String) inputConnection.getTextBeforeCursor(characterCount, 0);
-
-    return Objects.requireNonNullElse(textBeforeCursor, "");
+    return Objects.toString(inputConnection.getTextBeforeCursor(characterCount, 0), "");
   }
 
   private void updateCandidateOrderPreference()

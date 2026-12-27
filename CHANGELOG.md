@@ -6,6 +6,7 @@
 - Fixed first phrase completion candidate not boosted on partial stroke match
 - Fixed optional candidates not filtered out after reboot / force quit
   (unless Main Activity is loaded)
+- Made `getTextBeforeCursor` robust against styled text
 
 
 ## [v1.8.0] (76) Qwerty symbols for romanisation (2026-11-19)
