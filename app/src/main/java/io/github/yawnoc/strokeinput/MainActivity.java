@@ -74,18 +74,15 @@ public class MainActivity
     BIANGBIANG_RANGE(R.id.optional_biangbiang_switch, "𰻝", "𰻞"); // U+30EDD to U+30EDE
 
     private final int switchId;
-    public final String minimumCandidate;
-    public final String maximumCandidate;
+    public final int minimumCodePoint;
+    public final int maximumCodePoint;
     public final String characters;
 
     OptionalCandidateRange(final int switchId, final String minimumCandidate, final String maximumCandidate)
     {
       this.switchId = switchId;
-      this.minimumCandidate = minimumCandidate;
-      this.maximumCandidate = maximumCandidate;
-
-      final int minimumCodePoint = Stringy.getFirstCodePoint(minimumCandidate);
-      final int maximumCodePoint = Stringy.getFirstCodePoint(maximumCandidate);
+      minimumCodePoint = Stringy.getFirstCodePoint(minimumCandidate);
+      maximumCodePoint = Stringy.getFirstCodePoint(maximumCandidate);
 
       final List<String> charactersList = new ArrayList<>();
       for (int codePoint = minimumCodePoint; codePoint <= maximumCodePoint; codePoint++)

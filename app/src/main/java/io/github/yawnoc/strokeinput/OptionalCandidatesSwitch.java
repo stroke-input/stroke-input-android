@@ -27,8 +27,8 @@ public class OptionalCandidatesSwitch
 
   public void setRangeText(MainActivity.OptionalCandidateRange optionalCandidateRange)
   {
-    final int minimumCodePoint = Stringy.getFirstCodePoint(optionalCandidateRange.minimumCandidate);
-    final int maximumCodePoint = Stringy.getFirstCodePoint(optionalCandidateRange.maximumCandidate);
+    final int minimumCodePoint = optionalCandidateRange.minimumCodePoint;
+    final int maximumCodePoint = optionalCandidateRange.maximumCodePoint;
 
     final String unicodeRangeStart = Stringy.toUnicodeNotation(minimumCodePoint);
     final String unicodeRangeToEnd =
