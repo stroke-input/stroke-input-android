@@ -6,6 +6,10 @@
 - Fixed first phrase completion candidate not boosted on partial stroke match
 - Fixed optional candidates not filtered out after reboot / force quit
   (unless Main Activity is loaded)
+- Fixed letter key repeatable after three-finger touch cancellation
+  (hold 'a' + backspace + 'p' in quick successive accumulation,
+  then quickly lift all three fingers, then quickly hold 'a',
+  which will subsequently repeat itself)
 - Made `getTextBeforeCursor` robust against styled text
 
 

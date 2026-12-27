@@ -1,5 +1,5 @@
 /*
-  Copyright 2021--2023 Conway
+  Copyright 2021--2023, 2026 Conway
   Licensed under the GNU General Public License v3.0 (GPL-3.0-only).
   This is free software with NO WARRANTY etc. etc.,
   see LICENSE or <https://www.gnu.org/licenses/>.
@@ -452,6 +452,8 @@ public class KeyboardView
     shiftPointerId = NONEXISTENT_POINTER_ID;
     activeKey = null;
     activePointerId = NONEXISTENT_POINTER_ID;
+
+    removeAllExtendedPressHandlerMessages();
     keyPreviewPlane.dismissAllImmediately();
     invalidate();
   }
