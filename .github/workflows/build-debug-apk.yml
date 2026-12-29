@@ -19,6 +19,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: 17
+      - run: ./gradlew test
       - run: ./gradlew clean && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
