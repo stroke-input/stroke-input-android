@@ -10,7 +10,7 @@
   (hold 'a' + backspace + 'p' in quick successive accumulation,
   then quickly lift all three fingers, then quickly hold 'a',
   which will subsequently repeat itself)
-- Made `getTextBeforeCursor` robust against styled text
+- Made input connection logic robust against styled text
 
 
 ## [v1.8.0] (76) Qwerty symbols for romanisation (2026-11-19)
