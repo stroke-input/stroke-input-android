@@ -1,0 +1,4 @@
+* Fixed first phrase completion candidate not boosted on partial stroke match
+* Fixed optional candidates not filtered out after reboot / force quit
+* Fixed letter key repeatable after three-finger touch cancellation
+* Made input connection logic robust against styled text
