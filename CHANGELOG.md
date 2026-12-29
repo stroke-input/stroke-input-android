@@ -3,6 +3,9 @@
 
 ## [Unreleased]
 
+
+## [v1.8.1] (77) Christmas 2026 fixes (2026-12-29)
+
 - Fixed first phrase completion candidate not boosted on partial stroke match
 - Fixed optional candidates not filtered out after reboot / force quit
   (unless Main Activity is loaded)
@@ -765,7 +768,9 @@ the actual functionality has not been implemented yet.
 
 
 [Unreleased]:
-  https://github.com/stroke-input/stroke-input-android/compare/v1.8.0...HEAD
+  https://github.com/stroke-input/stroke-input-android/compare/v1.8.1...HEAD
+[v1.8.1]:
+  https://github.com/stroke-input/stroke-input-android/compare/v1.8.0...v1.8.1
 [v1.8.0]:
   https://github.com/stroke-input/stroke-input-android/compare/v1.7.0...v1.8.0
 [v1.7.0]:
