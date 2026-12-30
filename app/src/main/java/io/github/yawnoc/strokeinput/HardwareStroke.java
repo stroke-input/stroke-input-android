@@ -6,10 +6,37 @@
 
 package io.github.yawnoc.strokeinput;
 
+import java.util.HashMap;
+import java.util.Map;
+
 final class HardwareStroke
 {
-  private HardwareStroke()
+  // Only consume repeats and releases belonging to a handled key down.
+  private final Map<Long, Long> downTimeFromKey = new HashMap<>();
+
+  private static long key(final int deviceId, final int keyCode)
   {
+    return ((long) deviceId << 32) | (keyCode & 0xffffffffL);
+  }
+
+  void press(final int deviceId, final int keyCode, final long downTime)
+  {
+    downTimeFromKey.put(key(deviceId, keyCode), downTime);
+  }
+
+  boolean isPressed(final int deviceId, final int keyCode, final long downTime)
+  {
+    return Long.valueOf(downTime).equals(downTimeFromKey.get(key(deviceId, keyCode)));
+  }
+
+  boolean release(final int deviceId, final int keyCode, final long downTime)
+  {
+    return downTimeFromKey.remove(key(deviceId, keyCode), downTime);
+  }
+
+  void clearPressedKeys()
+  {
+    downTimeFromKey.clear();
   }
 
   // Map the resolved character (including Shift) as in the JavaScript port.

@@ -12,6 +12,7 @@ import android.inputmethodservice.InputMethodService;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -164,6 +165,7 @@ public class StrokeInputService
   private int inputActionsBits;
   private boolean enterKeyHasAction;
   private boolean inputIsPassword;
+  private final HardwareStroke hardwareStroke = new HardwareStroke();
 
   @Override
   public void onCreate()
@@ -381,6 +383,7 @@ public class StrokeInputService
   public void onStartInput(final EditorInfo editorInfo, final boolean isRestarting)
   {
     super.onStartInput(editorInfo, isRestarting);
+    hardwareStroke.clearPressedKeys();
 
     final int inputOptionsBits = editorInfo.imeOptions;
     inputActionsBits = inputOptionsBits & EditorInfo.IME_MASK_ACTION;
@@ -510,6 +513,59 @@ public class StrokeInputService
     inputConnection.commitText(candidate, 1);
     setStrokeDigitSequence("");
     setPhraseCompletionCandidates(inputConnection);
+  }
+
+  @Override
+  public void onFinishInput()
+  {
+    hardwareStroke.clearPressedKeys();
+    super.onFinishInput();
+  }
+
+  @Override
+  public boolean onKeyDown(final int keyCode, final KeyEvent event)
+  {
+    final EditorInfo editorInfo = getCurrentInputEditorInfo();
+    if (
+      editorInfo == null || inputIsPassword
+        ||
+      (editorInfo.inputType & InputType.TYPE_MASK_CLASS) != InputType.TYPE_CLASS_TEXT
+        ||
+      getCurrentInputConnection() == null || !isInputViewShown()
+        ||
+      inputContainer == null || strokesKeyboard == null || inputContainer.getKeyboard() != strokesKeyboard
+        ||
+      !event.isFromSource(InputDevice.SOURCE_KEYBOARD) || (event.getFlags() & KeyEvent.FLAG_SOFT_KEYBOARD) != 0
+    )
+    {
+      return super.onKeyDown(keyCode, event);
+    }
+
+    final boolean hasCtrlAltOrMeta = event.isCtrlPressed() || event.isAltPressed() || event.isMetaPressed();
+    if (event.getRepeatCount() > 0)
+    {
+      final boolean isStrokeRepeat =
+              !hasCtrlAltOrMeta && hardwareStroke.isPressed(event.getDeviceId(), keyCode, event.getDownTime());
+      return isStrokeRepeat || super.onKeyDown(keyCode, event);
+    }
+
+    final boolean isNumpad = keyCode >= KeyEvent.KEYCODE_NUMPAD_0 && keyCode <= KeyEvent.KEYCODE_NUMPAD_9;
+    final String strokeDigit =
+            HardwareStroke.strokeDigitFromKey(event.getUnicodeChar(), isNumpad, hasCtrlAltOrMeta);
+    if (strokeDigit == null)
+    {
+      return super.onKeyDown(keyCode, event);
+    }
+
+    hardwareStroke.press(event.getDeviceId(), keyCode, event.getDownTime());
+    effectStrokeAppend(strokeDigit);
+    return true;
+  }
+
+  @Override
+  public boolean onKeyUp(final int keyCode, final KeyEvent event)
+  {
+    return hardwareStroke.release(event.getDeviceId(), keyCode, event.getDownTime()) || super.onKeyUp(keyCode, event);
   }
 
   @Override

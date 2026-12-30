@@ -3,7 +3,7 @@
 
 ## [Unreleased]
 
-- Added internal hardware key mappings for strokes (not yet connected to the input service)
+- Added hardware stroke keys (UIOJK, HSPDZ and numpad 1-5) while the strokes keyboard is shown
 
 
 ## [v1.8.1] (77) Christmas 2026 fixes (2026-12-29)

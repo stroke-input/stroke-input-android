@@ -7,7 +7,9 @@
 package io.github.yawnoc.strokeinput;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -45,5 +47,23 @@ public class HardwareStrokeTest
     {
       assertNull(HardwareStroke.strokeDigitFromKey(character, false, false));
     }
+  }
+
+  @Test
+  public void pressedKeys_matchDeviceKeyAndDownTime()
+  {
+    final HardwareStroke strokes = new HardwareStroke();
+    strokes.press(1, 49, 100);
+    strokes.press(1, 36, 101);
+    strokes.press(2, 49, 100);
+    assertTrue(strokes.isPressed(1, 49, 100));
+    assertFalse(strokes.release(1, 49, 99));
+    assertTrue(strokes.release(1, 49, 100));
+    assertFalse(strokes.release(1, 49, 100));
+    assertTrue(strokes.isPressed(1, 36, 101));
+    assertTrue(strokes.isPressed(2, 49, 100));
+    strokes.clearPressedKeys();
+    assertFalse(strokes.isPressed(1, 36, 101));
+    assertFalse(strokes.release(2, 49, 100));
   }
 }
