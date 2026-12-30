@@ -3,6 +3,8 @@
 
 ## [Unreleased]
 
+- Added internal hardware key mappings for strokes (not yet connected to the input service)
+
 
 ## [v1.8.1] (77) Christmas 2026 fixes (2026-12-29)
 
